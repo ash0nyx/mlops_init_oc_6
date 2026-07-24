@@ -1,0 +1,21 @@
+# uv / Python
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Data (large, not tracked in git)
+data/
+
+# MLflow & model artifacts
+mlruns/
+mlartifacts/
+models/
+*.pkl
+*.joblib
+
+# Ignore bucket (course PDFs, zip, scratch files)
+ignore/
+
+# OS
+.DS_Store
