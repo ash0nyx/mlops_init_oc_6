@@ -7,6 +7,8 @@ as granted or refused.
 Built for the OpenClassrooms "Initiez-vous au MLOps" project (Option B) on the
 Home Credit Default Risk dataset.
 
+[Kaggle competition](https://www.kaggle.com/competitions/home-credit-default-risk/overview)
+
 ## Objectives
 
 - Build and optimize a binary classification model for credit default risk.
@@ -23,7 +25,7 @@ Home Credit Default Risk dataset.
 ## Plan
 
 - [x] Step 0. Project setup (uv, git, folder structure)
-- [ ] Step 1. Prepare, clean and enrich the data
+- [x] Step 1. Prepare, clean and enrich the data
 - [ ] Step 2. Track experiments with MLflow
 - [ ] Step 3. Model with several algorithms and cross-validation
 - [ ] Step 4. Optimize hyperparameters and the business threshold
@@ -59,5 +61,5 @@ is not tracked in git. Place the CSV files in `data/bronze/`.
 
 Feature engineering adapted from public Kaggle notebooks:
 
-- Will Koehrsen, "Start Here: A Gentle Introduction" (exploratory analysis)
-- Aguiar, "LightGBM with Simple Features" (feature engineering)
+- Will Koehrsen, ["Start Here: A Gentle Introduction"](https://www.kaggle.com/code/willkoehrsen/start-here-a-gentle-introduction) (exploratory analysis)
+- Aguiar, ["LightGBM with Simple Features"](https://www.kaggle.com/code/jsaguiar/lightgbm-with-simple-features) (feature engineering)
