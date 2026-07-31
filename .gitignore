@@ -13,6 +13,7 @@ mlartifacts/
 models/
 *.pkl
 *.joblib
+mlflow.db
 
 # Ignore bucket (course PDFs, zip, scratch files)
 ignore/

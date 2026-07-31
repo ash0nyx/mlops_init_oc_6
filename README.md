@@ -26,14 +26,18 @@ Home Credit Default Risk dataset.
 
 - [x] Step 0. Project setup (uv, git, folder structure)
 - [x] Step 1. Prepare, clean and enrich the data
-- [ ] Step 2. Track experiments with MLflow
-- [ ] Step 3. Model with several algorithms and cross-validation
+- [x] Step 2. Track experiments with MLflow
+- [x] Step 3. Model with several algorithms and cross-validation
 - [ ] Step 4. Optimize hyperparameters and the business threshold
 
 ## Current status
 
-Setup done. Starting Step 1: adapting a Kaggle feature-engineering kernel to build
-the feature matrix.
+Steps 1 to 3 done. Compared Logistic Regression and LightGBM with cross-validation and
+chose LightGBM (cross-validated AUC about 0.79). Defined a business cost where a false
+negative counts ten times a false positive, and tuned the decision threshold to 0.48.
+The final model is saved in the MLflow model registry as `credit-scoring-lgbm`.
+
+Next: Step 4, hyperparameter tuning, then SHAP for explainability.
 
 ## Project structure
 
@@ -56,6 +60,39 @@ Python 3.12, uv, pandas, scikit-learn, LightGBM, XGBoost, MLflow, Optuna, SHAP.
 
 Home Credit Default Risk dataset (7 tables joined on client and credit ids). The data
 is not tracked in git. Place the CSV files in `data/bronze/`.
+
+The target column is `TARGET` (its original name in `application_train.csv`): 
+
+- **1** means the client defaulted (serious payment difficulty), 
+-  **0** means the client repaid. 
+
+About 8 percent of clients are 1. `application_test.csv` has no `TARGET`.
+
+## Setup and usage
+
+Create the environment (needs [uv](https://docs.astral.sh/uv/)):
+
+```
+uv sync
+```
+
+Build the feature matrix from the raw CSVs in `data/bronze/`. This writes
+`data/gold/features.parquet`:
+
+```
+uv run python src/features.py           # full run
+uv run python src/features.py --debug   # fast run on 10k rows, for testing
+```
+
+Explore and model in the notebooks: `notebooks/01_eda.ipynb` and
+`notebooks/02_modeling.ipynb`.
+
+Start the MLflow UI to view and compare the tracked runs, then open
+http://127.0.0.1:5000 in your browser:
+
+```
+uv run mlflow ui --backend-store-uri sqlite:///mlflow.db
+```
 
 ## Credits
 

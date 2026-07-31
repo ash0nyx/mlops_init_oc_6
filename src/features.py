@@ -271,6 +271,10 @@ def main(debug = False):
         del cc
         gc.collect()
 
+    # Clean feature names so every model can use them (LightGBM rejects special
+    # JSON characters like ":" or "," that come from one-hot encoded categories)
+    df.columns = df.columns.str.replace(r"[^A-Za-z0-9_]+", "_", regex=True)
+
     # Save the final feature matrix (train rows have TARGET, test rows have NaN TARGET)
     GOLD.mkdir(parents=True, exist_ok=True)
     out_path = GOLD / "features.parquet"
